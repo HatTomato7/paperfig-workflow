@@ -1,0 +1,46 @@
+{
+  "labels": {
+    "Title": "Synthetic salinity sensor validation",
+    "Inputs": "01   Station subsets",
+    "Calibration": "02   Calibration and prediction",
+    "Evaluation": "03   Independent check",
+    "Fit": "Fit subset",
+    "Holdout": "Held-out subset",
+    "QC": "Quality control",
+    "Model": "Fit parameters",
+    "Predict": "Predict",
+    "Formula": "ŷ = f(x; θ)  |  frozen θ",
+    "Match": "Pair at held-out stations",
+    "Score": "Score error and coverage",
+    "KeyBlue": "Solid line  |  calibration and prediction",
+    "KeyAmber": "Dashed line  |  held-out observations"
+  },
+  "edges": [
+    [
+      "Fit",
+      "QC"
+    ],
+    [
+      "QC",
+      "Model"
+    ],
+    [
+      "Model",
+      "Predict"
+    ],
+    [
+      "Predict",
+      "Match"
+    ],
+    [
+      "Holdout",
+      "Match"
+    ],
+    [
+      "Match",
+      "Score"
+    ]
+  ],
+  "purpose": "Illustrate separate fitting and held-out evaluation using fictitious stations.",
+  "prohibition": "No neural network, real station, fitted value, or scientific result is claimed."
+}

@@ -1,0 +1,5 @@
+examples/salinity.csv -text whitespace=cr-at-eol
+examples/style*.json -text whitespace=cr-at-eol
+examples/framework.json -text whitespace=cr-at-eol
+examples/facts.json -text whitespace=cr-at-eol
+gallery/**/*.svg -whitespace

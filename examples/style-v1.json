@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "unit": "g/kg",
+  "interval_mark": "band",
+  "interval_definition": "Author-supplied synthetic limits around each synthetic estimate. No coverage probability is assigned.",
+  "groups": {
+    "Fit": {"color": "#216b8b", "marker": "o", "line": "-"},
+    "Held-out": {"color": "#a65829", "marker": "D", "line": "--"}
+  }
+}

@@ -1,0 +1,4 @@
+matplotlib==3.10.8
+Pillow==12.1.1
+PyMuPDF==1.27.1
+pywin32==311; platform_system == "Windows"

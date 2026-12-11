@@ -1,0 +1,310 @@
+{
+  "canvas": [
+    1200,
+    560
+  ],
+  "boxes": [
+    {
+      "id": "Title",
+      "box": [
+        30,
+        18,
+        1170,
+        73
+      ],
+      "text": "Synthetic salinity sensor validation",
+      "fill": "#ecf2f5",
+      "stroke": "#ecf2f5",
+      "size": 32,
+      "bold": true
+    },
+    {
+      "id": "Inputs",
+      "box": [
+        30,
+        98,
+        290,
+        137
+      ],
+      "text": "01   Station subsets",
+      "fill": "#e1edf3",
+      "stroke": "#e1edf3",
+      "size": 20,
+      "bold": true
+    },
+    {
+      "id": "Calibration",
+      "box": [
+        320,
+        98,
+        850,
+        137
+      ],
+      "text": "02   Calibration and prediction",
+      "fill": "#e1edf3",
+      "stroke": "#e1edf3",
+      "size": 20,
+      "bold": true
+    },
+    {
+      "id": "Evaluation",
+      "box": [
+        880,
+        98,
+        1170,
+        137
+      ],
+      "text": "03   Independent check",
+      "fill": "#e1edf3",
+      "stroke": "#e1edf3",
+      "size": 20,
+      "bold": true
+    },
+    {
+      "id": "Fit",
+      "box": [
+        45,
+        190,
+        273,
+        255
+      ],
+      "text": "Fit subset",
+      "fill": "#eaf4f9",
+      "stroke": "#216b8b",
+      "size": 23,
+      "bold": true
+    },
+    {
+      "id": "Holdout",
+      "box": [
+        45,
+        373,
+        273,
+        443
+      ],
+      "text": "Held-out subset",
+      "fill": "#fdf2e9",
+      "stroke": "#a65829",
+      "size": 23,
+      "bold": true
+    },
+    {
+      "id": "QC",
+      "box": [
+        333,
+        190,
+        469,
+        255
+      ],
+      "text": "Quality control",
+      "fill": "#f2f7fa",
+      "stroke": "#9cb0bc",
+      "size": 18,
+      "bold": false
+    },
+    {
+      "id": "Model",
+      "box": [
+        517,
+        190,
+        669,
+        255
+      ],
+      "text": "Fit parameters",
+      "fill": "#f2f7fa",
+      "stroke": "#9cb0bc",
+      "size": 20,
+      "bold": true
+    },
+    {
+      "id": "Predict",
+      "box": [
+        718,
+        190,
+        850,
+        255
+      ],
+      "text": "Predict",
+      "fill": "#f2f7fa",
+      "stroke": "#9cb0bc",
+      "size": 20,
+      "bold": true
+    },
+    {
+      "id": "Formula",
+      "box": [
+        507,
+        273,
+        867,
+        324
+      ],
+      "text": "ŷ = f(x; θ)  |  frozen θ",
+      "fill": "#edf5f4",
+      "stroke": "#edf5f4",
+      "size": 22,
+      "bold": false
+    },
+    {
+      "id": "Match",
+      "box": [
+        929,
+        190,
+        1152,
+        255
+      ],
+      "text": "Pair at held-out stations",
+      "fill": "#f2f7fa",
+      "stroke": "#9cb0bc",
+      "size": 18,
+      "bold": true
+    },
+    {
+      "id": "Score",
+      "box": [
+        929,
+        378,
+        1152,
+        443
+      ],
+      "text": "Score error and coverage",
+      "fill": "#fdf2e9",
+      "stroke": "#a65829",
+      "size": 18,
+      "bold": true
+    },
+    {
+      "id": "KeyBlue",
+      "box": [
+        48,
+        493,
+        526,
+        536
+      ],
+      "text": "Solid line  |  calibration and prediction",
+      "fill": "#f0f6f9",
+      "stroke": "#f0f6f9",
+      "size": 19,
+      "bold": false
+    },
+    {
+      "id": "KeyAmber",
+      "box": [
+        550,
+        493,
+        1152,
+        536
+      ],
+      "text": "Dashed line  |  held-out observations",
+      "fill": "#fbf4ee",
+      "stroke": "#fbf4ee",
+      "size": 19,
+      "bold": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "Fit",
+      "to": "QC",
+      "points": [
+        [
+          273,
+          222
+        ],
+        [
+          333,
+          222
+        ]
+      ],
+      "color": "#216b8b",
+      "dashed": false
+    },
+    {
+      "from": "QC",
+      "to": "Model",
+      "points": [
+        [
+          469,
+          222
+        ],
+        [
+          517,
+          222
+        ]
+      ],
+      "color": "#216b8b",
+      "dashed": false
+    },
+    {
+      "from": "Model",
+      "to": "Predict",
+      "points": [
+        [
+          669,
+          222
+        ],
+        [
+          718,
+          222
+        ]
+      ],
+      "color": "#216b8b",
+      "dashed": false
+    },
+    {
+      "from": "Predict",
+      "to": "Match",
+      "points": [
+        [
+          850,
+          222
+        ],
+        [
+          929,
+          222
+        ]
+      ],
+      "color": "#216b8b",
+      "dashed": false
+    },
+    {
+      "from": "Holdout",
+      "to": "Match",
+      "points": [
+        [
+          273,
+          408
+        ],
+        [
+          893,
+          408
+        ],
+        [
+          893,
+          243
+        ],
+        [
+          929,
+          243
+        ]
+      ],
+      "color": "#a65829",
+      "dashed": true
+    },
+    {
+      "from": "Match",
+      "to": "Score",
+      "points": [
+        [
+          1040,
+          255
+        ],
+        [
+          1040,
+          378
+        ]
+      ],
+      "color": "#216b8b",
+      "dashed": false
+    }
+  ]
+}

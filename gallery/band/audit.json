@@ -1,0 +1,92 @@
+{
+  "csv_sha256": "ec741f6780ccf6286d68bda0d8232b039ffca8f009ba616e2090634828122754",
+  "style_sha256": "579bebcd1be9a17324ecf381349c288f4d3f4703476c8673cd016aa55f6d345d",
+  "matplotlib": "3.10.8",
+  "font": "DejaVu Sans",
+  "axes": "linear",
+  "y_limits": [
+    [
+      27.84,
+      30.259999999999998
+    ],
+    [
+      0.0,
+      1.3300000000000007
+    ]
+  ],
+  "columns": [
+    "group",
+    "day",
+    "estimate",
+    "lower",
+    "upper"
+  ],
+  "units": {
+    "day": "d",
+    "values": "g/kg"
+  },
+  "row_count": 10,
+  "missing": 0,
+  "duplicate_keys": 0,
+  "interval_definition": "Author-supplied synthetic limits around each synthetic estimate. No coverage probability is assigned.",
+  "groups": {
+    "Fit": {
+      "rows": 5,
+      "first": [
+        0.0,
+        29.1,
+        28.7,
+        29.5
+      ],
+      "last": [
+        4.0,
+        29.8,
+        29.45,
+        30.15
+      ],
+      "representative": [
+        2.0,
+        29.6,
+        29.15,
+        30.05
+      ],
+      "estimate_range": [
+        29.1,
+        29.8
+      ],
+      "bound_range": [
+        28.7,
+        30.15
+      ]
+    },
+    "Held-out": {
+      "rows": 5,
+      "first": [
+        0.0,
+        28.6,
+        27.95,
+        29.25
+      ],
+      "last": [
+        4.0,
+        29.45,
+        28.95,
+        29.95
+      ],
+      "representative": [
+        2.0,
+        28.9,
+        28.35,
+        29.45
+      ],
+      "estimate_range": [
+        28.6,
+        29.45
+      ],
+      "bound_range": [
+        27.95,
+        29.95
+      ]
+    }
+  }
+}

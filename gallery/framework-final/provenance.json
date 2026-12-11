@@ -1,0 +1,9 @@
+{
+  "draft": {
+    "source": "Hand-authored review fixture with two seeded errors",
+    "model": null,
+    "sha256": "d2784269d8496bb02cfb53a33fefe6f18f9998990edb4b040da263f04e6aa748"
+  },
+  "facts_sha256": "e0b0a97d6e3dbb0aad6e046e1c170a95067ede318d42d3a91c69024407980eb1",
+  "plan_sha256": "7816facf3d3c09df26ca8fe4c05a29ad6c18011756e9d3d3e5664b63c2076753"
+}
