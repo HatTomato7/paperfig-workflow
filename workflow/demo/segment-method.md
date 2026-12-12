@@ -1,0 +1,1 @@
+A color segmentation workflow starts with an RGB image. The same RGB image is sent into parallel red and blue threshold branches. Red threshold produces a Red mask and Blue threshold produces a Blue mask. The masks are separate outputs. Show the split and the two independent directed paths.

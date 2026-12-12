@@ -1,0 +1,14 @@
+{
+  "scope": "Fictitious coastal station split and salinity sensor validation methodology",
+  "reading_order": ["Station split", "Calibration", "Independent check"],
+  "fit_route": ["Fit stations", "Quality control", "Fit parameters", "Freeze parameters", "Predict", "Pair at held-out stations", "Verification metrics"],
+  "observation_route": ["Held-out stations", "Pair at held-out stations", "Verification metrics"],
+  "formula": "ŷ = f(x; θ)",
+  "verification_metrics": ["Error", "Coverage"],
+  "constraints": [
+    "The dashed observations route bypasses quality control and fitting in the pictured protocol.",
+    "The two record slips represent predictions and observations paired at held-out stations.",
+    "The map, station icons and slider glyphs are schematic. They encode no station counts, real coordinates or parameter values.",
+    "The figure asserts no model architecture, performance values, interval coverage target or experimental finding."
+  ]
+}

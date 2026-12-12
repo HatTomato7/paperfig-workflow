@@ -68,7 +68,7 @@ def legacy(args, out):
     """Run the original entry point in a disposable replica of its layout."""
     if not re.fullmatch(r"[a-zA-Z0-9_.-]+", args.id) or args.id in {".", ".."}:
         raise ValueError("Invalid figure ID")
-    if args.library and (args.spec or args.reference or args.plan or args.tools):
+    if args.library and (args.spec or args.reference or args.plan or args.tools or args.draft_cache):
         raise ValueError("Use --library for an existing figure, or --tools and explicit inputs")
     with tempfile.TemporaryDirectory(prefix="paperfig-legacy-") as temp:
         root = Path(temp)
@@ -107,6 +107,8 @@ def legacy(args, out):
                 write(specs / (args.id + ".draft.json"), {})
             else:
                 shutil.copy2(args.spec, target)
+                if args.draft_cache:
+                    shutil.copy2(args.draft_cache, specs / (args.id + ".draft.json"))
         write(root / "manifest/figures.json", [row])
         originals = root / "originals/framework"
         originals.mkdir(parents=True)
@@ -170,7 +172,7 @@ def framework(args, out):
 
 
 def standalone(args, out):
-    if args.plan is None or args.reference is None or any((args.library, args.tools, args.spec, args.accept)):
+    if args.plan is None or args.reference is None or any((args.library, args.tools, args.spec, args.accept, args.draft_cache)):
         raise ValueError("Standalone refinement needs --plan and --reference")
     plan = read(args.plan)
     with Image.open(args.reference) as image:
@@ -189,7 +191,7 @@ def main():
     routes = parser.add_subparsers(dest="route", required=True)
     fidelity = routes.add_parser("refine")
     fidelity.add_argument("id")
-    for name in ("library", "tools", "plan", "spec", "reference"):
+    for name in ("library", "tools", "plan", "spec", "reference", "draft-cache"):
         fidelity.add_argument("--" + name, type=Path)
     fidelity.add_argument("--crop", type=int, nargs=4)
     fidelity.add_argument("--standalone", action="store_true", help="Draw an explicit plan without a legacy library")

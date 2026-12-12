@@ -1,0 +1,16 @@
+{
+  "version": 2,
+  "size_mm": [183, 73],
+  "panel_ratios": [1.55, 1],
+  "unit": "g/kg",
+  "interval_mark": "band",
+  "line_pt": 0.95,
+  "marker_pt": 3.1,
+  "band_alpha": 0.13,
+  "y_step": [0.5, 0.4],
+  "interval_definition": "Author-supplied synthetic limits around each synthetic estimate. No coverage probability is assigned.",
+  "groups": {
+    "Fit": {"color": "#1f6475", "marker": "o", "marker_fill": "#1f6475", "line": "-"},
+    "Held-out": {"color": "#9b542b", "marker": "D", "marker_fill": "white", "line": "--"}
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "visio": "16.0",
+  "first_page_foreign": 0,
+  "second_page_foreign": 1,
+  "named_slots": [
+    "Training_Photograph",
+    "Synthesized_Photograph"
+  ],
+  "group_count": 23,
+  "routes": 21,
+  "double_glued": 18,
+  "ports": {
+    "Flow1": {
+      "9": "TrainingImage_Group",
+      "12": "ImageEncoder_Group"
+    },
+    "Flow2": {
+      "9": "ImageEncoder_Group",
+      "12": "CleanLatent_Group"
+    },
+    "Flow3": {
+      "9": "CleanLatent_Group",
+      "12": "ForwardNoising_Group"
+    },
+    "Flow4": {
+      "9": "ForwardNoising_Group",
+      "12": "TrainingNoise_Group"
+    },
+    "Flow5": {
+      "9": "TextPrompt_Group",
+      "12": "TextEncoder_Group"
+    },
+    "Flow6": {
+      "9": "TextEncoder_Group",
+      "12": "CrossAttention_Group"
+    },
+    "Flow7": {
+      "9": "GaussianLatent_Group",
+      "12": "CurrentLatent_Group"
+    },
+    "Flow8": {
+      "9": "CurrentLatent_Group",
+      "12": "UNet_Group"
+    },
+    "Flow9": {
+      "9": "UNet_Group",
+      "12": "ReverseUpdate_Group"
+    },
+    "Flow10": {
+      "9": "ReverseUpdate_Group",
+      "12": "FinalLatent_Group"
+    },
+    "Flow11": {
+      "9": "FinalLatent_Group",
+      "12": "ImageDecoder_Group"
+    },
+    "Flow12": {
+      "9": "ImageDecoder_Group",
+      "12": "Synthesized_Group"
+    },
+    "TextConditioning": {
+      "9": "CrossAttention_Group",
+      "12": "UNet_Group"
+    },
+    "NoiseToUNet": {
+      "9": "TrainingNoise_Group",
+      "12": "UNet_Group"
+    },
+    "SamplingReturn": {
+      "9": "ReverseUpdate_Group",
+      "12": "CurrentLatent_Group"
+    },
+    "AttentionQuery": {
+      "9": "AttentionInset_Group",
+      "12": "AttentionInset_Group"
+    },
+    "AttentionKey": {
+      "9": "AttentionInset_Group",
+      "12": "AttentionInset_Group"
+    },
+    "AttentionValue": {
+      "9": "AttentionInset_Group",
+      "12": "AttentionInset_Group"
+    },
+    "AttentionResult": {
+      "12": "AttentionInset_Group"
+    }
+  },
+  "edited_group": "UNet",
+  "movement_inches": 0.12,
+  "follows_group": [
+    "Flow8",
+    "Flow9",
+    "TextConditioning",
+    "NoiseToUNet"
+  ],
+  "maximum_endpoint_error_source_px": 0.0,
+  "fill_test_slot": "Training_Photograph",
+  "fill_reopened": true,
+  "text_reopened": true,
+  "fixed_or_one_sided": [
+    "UNetZoomA",
+    "UNetZoomB",
+    "AttentionResult"
+  ],
+  "omitted_ports": []
+}

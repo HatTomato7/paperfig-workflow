@@ -1,5 +1,56 @@
 # Paperfig Workflow
 
+## 从一句想法到一张能改的 Visio 论文图
+
+**文字提示究竟在哪一步影响去噪？** 为了把这个问题画清楚，我们用潜空间扩散模型做了一次完整演示。先选参考、画草稿、查错，再按原图的位置重建 Visio 对象。
+
+| AI 修订稿 | Visio 底图 · 第一页 |
+| --- | --- |
+| ![带灯塔示意的生成稿](gallery/idea-to-visio/revised.png) | ![保留框架，留出实验图位置](gallery/idea-to-visio/base.png) |
+
+[打开可编辑底图 .vsdx](gallery/idea-to-visio/base.vsdx) · [看修改后的副本 .vsdx](gallery/idea-to-visio/edited.vsdx) · [直接预览 PDF](gallery/idea-to-visio/edited.pdf)
+
+用桌面版 Visio 打开底图。第一页有 **23 个组、两个填图位置、零位图**，第二页保留 AI 稿。试着选中蓝色 U-Net 向右移动，再进入组内修改文字。只想改这张图，无需先装 Python。
+
+### 1　把想法写成能检查的关系
+
+[三句方法说明](gallery/idea-to-visio/method.md)定下三件事。训练时，加噪后的潜变量进入 U-Net。采样时，从高斯噪声出发，循环更新潜变量，最后只解码一次。文本通过交叉注意力影响去噪，图像特征提供 Q，文本特征提供 K 和 V。
+
+### 2　选一张能解释关系的参考图
+
+打开 [Rombach 等人的原论文图 3](https://arxiv.org/html/2112.10752v2/final_figure.svg)，看中间的去噪网络和交叉注意力。我们沿用局部展开的思路，重新安排读图顺序。另参考 [PaperBanana 的案例](https://arxiv.org/html/2601.23265v1)处理分区与示例图。参考文献决定要核对的科学关系，灯塔只是示意。
+
+### 3　把版式和样式交给生图工具
+
+> 上方用窄条画训练，下方用大区域画采样。蓝色 U-Net 居中，左侧橙色文本输入，右上角展开交叉注意力。训练用虚线，采样用实线。最右边放一张灯塔示意图。
+
+[完整英文提示词与逐条连线约束](gallery/idea-to-visio/prompt.txt) · 这次用的是 Codex 内置 ImageGen，具体型号未披露。
+
+### 4　跟着一根箭头查错
+
+![初稿，注意右上角的虚线](gallery/idea-to-visio/draft.png)
+
+沿着训练行最后一块紫色矩阵往下看。初稿把加噪结果引向注意力放大框，容易让人误读成条件输入。我们要求单独画一条到 U-Net 的虚线，再核对采样回路和解码次数。
+
+[查看修订指令末段](gallery/idea-to-visio/revision.txt) · [放大修订稿](gallery/idea-to-visio/revised.png)
+
+### 5　按原位重建，再做一次真实修改
+
+我们手工量取位置，按组重建模块、矩阵、标签和路径。把两张示意图的位置留给自己的数据。换新架构时，仍要重新量取几何、设置端点并审图。放大框中的乘号只作示意。
+
+![修改后 U-Net 上行改为 Denoising](gallery/idea-to-visio/edited.png)
+
+在副本里把 **Time-conditioned** 改成 **Denoising**，把 U-Net 向右移动 0.08 英寸（约 2 毫米），保存后重开验证。四条连接跟着移动。共 21 条路径，18 条两端胶合，两条放大引线和一条注意力输出线需要单独检查。[Visio 编辑记录](gallery/idea-to-visio/check.json)
+
+### 6　套用到自己的方法
+
+先写清输入、输出、循环和必须放大的模块，再交给 [Skill](SKILL.md) 做参考选择、构图、定样式、生图和审图。最后按 [框架重建说明](workflow/frame_only/README.md) 制作可编辑底图。下面的命令演示独立样例。五图批量重建还依赖本地测量文件，下载上面的成品不需要这些文件。
+
+---
+
+## Other examples and CLI
+
+
 Rebuild a measured figure in native Visio, review an original framework draft against locked facts, or turn a frozen CSV into a reproducible results plot.
 
 | Reference style | Draft with review marks | Editable or code output |
@@ -17,6 +68,20 @@ python paperfig.py --help
 ```
 
 Use a new output folder for every attempt. Visio outputs include an edit-check copy. Output copies can carry your Visio user metadata, so inspect document properties before external sharing.
+
+### New diagram from a method and caption
+
+Load [SKILL.md](SKILL.md) in a Codex session rooted at this repository and provide the method text and target caption. The [six-stage route](workflow/DIAGRAM.md) ranks reference triplets, locks a directed graph, renders and critiques real candidates, and rebuilds a native Visio file. Each checkpoint is visible on disk. Open a review note in Obsidian to compare the candidates and the native export.
+
+The CLI uses the existing Python environment and Pillow. Native output also needs desktop Visio on Windows, pywin32, and PyMuPDF for preview and print comparison. If Visio flattens its PDF export, a local Microsoft Edge installation prints the Visio SVG to a vector PDF. The default image entry is the Codex host's built-in ImageGen when an authenticated Nano Banana Pro surface with a visible model label is unavailable or unverified. The CLI neither signs in nor calls a paid API. Provide material you authorize the selected host to process. Inspect licenses in [the reference catalog](workflow/references/catalog.json) before sharing references or generated outputs. The shell validates stage inputs and builds Visio, while the host interprets the manuscript and inspects the pixels.
+
+Local acceptance starts from [the image denoising method](workflow/demo/denoise-method.md) and [caption](workflow/demo/denoise-caption.md). Run `python workflow/demo/recompute.py out/denoise-data` for the original tile, noisy and restored images, and one audited neighborhood. In the acceptance run, `out/paperbanana-denoise/Review.md` links both real ImageGen candidates, critiques, and downloads. A second input, [color segmentation](workflow/demo/segment-method.md), exercises different retrieval and planner outputs. These local runs are under ignored `out/`.
+
+The large-framework renderer reuses the six checkpoints and adds layered native artwork, independently embedded image tiles, fixed bent paths with explicitly oriented arrowheads, and a three-way print comparison. It produced five local review cases under `large-frameworks/REVIEW.md`. The archived material is excluded from Git for local review. The original paper figures are available through their source URLs and accompany the local comparisons.
+
+The [source-pixel facsimile route](workflow/faithful/README.md) reconstructs locked rasters at their original locations. It exports same-pixel overlays, difference heatmaps, enlarged details and editable Visio files. The local five-figure review is under `large-frameworks/faithful/REVIEW.md`.
+
+The [frame-only mode](workflow/frame_only/README.md) manually reconstructs five locked diagrams with grouped native modules, named transparent slots and glued one-dimensional routes. The local review and ZIPs are under `large-frameworks/frame-only/`.
 
 ### A. Reconstruct from measured elements
 

@@ -1,0 +1,13 @@
+Generate one academic method illustration on white. Canvas ratio 1600:810.
+Objective: Latent diffusion · Text-conditioned reverse process
+Layout: Split into a short upper training strip and large lower sampling landscape. Center a denoising U-shaped stack and its right-side magnified cross-attention detail. At far right a painterly coral lighthouse on a rocky island as illustrative output.
+Palette: Blue-violet latent field, saffron text condition, salmon pixels. Differentiate train route with dashes. Show denoising latent stages and single final pixel image.
+Shapes: Varied semantic forms: token strips, grids, flat color geometry and carefully framed artwork.
+Typography: One robust dark sans serif. Keep sentence-case labels large and short.
+Arrows: Dark thin high-contrast directed edges; distinct color or dash for an auxiliary route.
+Spacing: Full-bleed white canvas with generous perimeter and gutters. Align small modules without a grid of giant cards.
+Reference Application: Use PaperBanana Case 2 for semantic grouping, independent imagery and restraint; use source paper for method topology.
+Composition: Split into a short upper training strip and large lower sampling landscape. Center a denoising U-shaped stack and its right-side magnified cross-attention detail. At far right a painterly coral lighthouse on a rocky island as illustrative output. Mark scientific examples ?Illustrative?. Avoid logos and university marks. Facts: During denoiser training, a pretrained image encoder compresses image x to z0 and noise produces zt. Text encoder conditioning supplies cross-attention keys and values; queries come from latent U-Net features. Text-to-image inference begins with Gaussian latent noise, reuses a time-conditioned U-Net in reverse updates, and decodes the final latent once.
+Exact required labels: Train = «Training image», Enc = «Image encoder», Z0 = «Clean latent», Noise = «Forward noising», Start = «Gaussian latent», State = «Current latent», Unet = «Time-conditioned U-Net», Update = «Reverse update», Final = «Final latent», Dec = «Image decoder», Result = «Synthesized image», Text = «Text prompt», TextEnc = «Text encoder», Cross = «Cross-attention»
+Only these directed arrows: Train → Enc, Enc → Z0, Z0 → Noise, Noise → Unet, Start → State, State → Unet, Unet → Update, Update → State, Update → Final, Final → Dec, Dec → Result, Text → TextEnc, TextEnc → Cross, Cross → Unet
+Use the attached selected reference for form. Keep its subject, labels and extra routes out of this image.

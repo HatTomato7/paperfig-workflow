@@ -1,0 +1,46 @@
+[
+  {
+    "id": "linear-smoothing",
+    "type": "pipeline",
+    "structure": "linear",
+    "method": "A raw sampled signal passes through a smoothing operation and yields a filtered signal.",
+    "caption": "Sequential input, transformation and output for signal smoothing.",
+    "image": "linear.png",
+    "source": "Original Paperfig reference; reproduce with make_local.py",
+    "scope": "MIT; redistribute and adapt with repository license notice.",
+    "style": "Three evenly spaced modules and horizontal arrows; blue-gray input, apricot processing, pale mint output, navy text and generous white gutters."
+  },
+  {
+    "id": "split-masks",
+    "type": "pipeline",
+    "structure": "branch",
+    "method": "Duplicate a mixed color input into two independent selections. Each produces its own mask.",
+    "caption": "Parallel warm and cool color mask selection.",
+    "image": "split.png",
+    "source": "Original Paperfig reference; reproduce with make_local.py",
+    "scope": "MIT; redistribute and adapt with repository license notice.",
+    "style": "Shared input at left, two output rows and orthogonal arrows; warm and cool tints distinguish branches."
+  },
+  {
+    "id": "blend-inputs",
+    "type": "pipeline",
+    "structure": "merge",
+    "method": "Two image tiles feed an averaging operation, which produces a blended tile.",
+    "caption": "Convergence of two source images into a single output.",
+    "image": "merge.png",
+    "source": "Original Paperfig reference; reproduce with make_local.py",
+    "scope": "MIT; redistribute and adapt with repository license notice.",
+    "style": "Two aligned cool input modules converge on one warm operation; use a mint output and dark arrows."
+  },
+  {
+    "id": "paperbanana-case2",
+    "type": "architecture",
+    "structure": "merge",
+    "method": "Separate left event frame and right reference frame feature streams join confidence estimation and feed a confidence-propagated volume for disparity estimation.",
+    "caption": "Figure 7, Case 2, PaperBanana row: input and feature extraction, confidence estimation, then volume and disparity.",
+    "image": "paperbanana-case2.png",
+    "source": "Zhu et al., PaperBanana, arXiv:2601.23265v1, Fig. 7, cropped to Case 2 PaperBanana panel. https://arxiv.org/html/2601.23265v1/case_diagram.png",
+    "scope": "CC BY 4.0, see arXiv article. Attribute authors, source and crop if shared. Use for visual comparison and layout guidance.",
+    "style": "Visual feature thumbnails, pale semantic zones, strong left-to-right direction and selective labels. Multiple branches converge in a dense architecture."
+  }
+]
